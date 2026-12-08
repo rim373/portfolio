@@ -127,3 +127,10 @@ def test_media_is_served_with_safe_headers(api):
 ])
 def test_media_rejects_bad_names(api, name):
     assert api.get(f"/api/media/{name}").status_code == 404
+
+
+def test_secret_key_is_cleaned_of_pasted_whitespace():
+    from app.config import Settings
+
+    settings = Settings(supabase_secret_key=' "sb_secret_abc-123"\r\n')
+    assert settings.supabase_secret_key == "sb_secret_abc-123"

@@ -36,6 +36,13 @@ class Settings(BaseSettings):
             raise ValueError("SUPABASE_URL must look like https://<project>.supabase.co")
         return value
 
+    @field_validator("supabase_secret_key")
+    @classmethod
+    def _clean_key(cls, value: str) -> str:
+        # A pasted key often carries a line break, a space or quotes, which makes
+        # an invalid HTTP header. Keep only the characters a key can contain.
+        return re.sub(r"[^A-Za-z0-9_.\-]", "", value)
+
     @property
     def origins(self) -> list[str]:
         return [o.strip().rstrip("/") for o in self.allowed_origins.split(",") if o.strip()]
