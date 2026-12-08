@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Source material; the site only ships what is copied into public/media
+/data/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Kept on this computer only
+/README.md

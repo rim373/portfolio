@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rim Barnat | AI & Data Science Engineer</title>
+  <meta name="description" content="Portfolio of Rim Barnat, AI and Data Science engineer (SUP'COM). Machine learning, deep learning, reinforcement learning, LLM and RAG projects and internships.">
+  <meta name="author" content="Rim Barnat">
+  <meta name="theme-color" content="#121310">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rim Barnat | AI & Data Science Engineer">
+  <meta property="og:description" content="Machine learning, deep learning, reinforcement learning, LLM and RAG: projects and internships.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Person", "name": "Rim Barnat", "jobTitle": "AI & Data Science Engineer" }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Rim Barnat">RB</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <button class="lang" id="lang-toggle" type="button" aria-label="Passer en français">FR</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <p class="eyebrow" id="hero-headline">AI & Data Science Engineer</p>
+        <h1 id="hero-name">Rim Barnat</h1>
+        <p class="load-status" id="load-status" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <a class="btn btn-olive" href="#projects" data-i18n="cta.projects">See my projects</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="cta.contact">Get in touch</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about" aria-hidden="true" tabindex="-1">↓</a>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about">
+      <div class="wrap reveal">
+        <header class="section-head"><span class="num">01</span><h2 data-i18n="nav.about">About</h2></header>
+        <div class="about-grid">
+          <figure class="photo" id="about-photo" hidden></figure>
+          <p class="about-text" id="about-summary"></p>
+          <article class="degree-card" id="degree-card"></article>
+        </div>
+        <div class="lang-band">
+          <h3 data-i18n="facts.languages">Languages</h3>
+          <ul id="language-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section class="section" id="experience">
+      <div class="wrap reveal">
+        <header class="section-head"><span class="num">02</span><h2 data-i18n="nav.experience">Experience</h2></header>
+        <ol class="timeline" id="experience-list"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="section section-green" id="projects">
+      <div class="wrap reveal">
+        <header class="section-head">
+          <span class="num">03</span><h2 data-i18n="nav.projects">Projects</h2>
+          <div class="carousel-nav">
+            <button type="button" id="project-prev" aria-label="Previous project">←</button>
+            <button type="button" id="project-next" aria-label="Next project">→</button>
+          </div>
+        </header>
+        <div class="carousel" id="project-list" tabindex="0"></div>
+        <div class="carousel-bar" aria-hidden="true"><span id="project-progress"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="section" id="skills">
+      <div class="wrap reveal">
+        <header class="section-head"><span class="num">04</span><h2 data-i18n="nav.skills">Skills</h2></header>
+      </div>
+      <div class="marquees reveal" id="skill-list"></div>
+    </section>
+
+    <!-- ============ Education ============ -->
+    <section class="section section-paper" id="education">
+      <div class="wrap reveal">
+        <header class="section-head"><span class="num">05</span><h2 data-i18n="nav.education">Education</h2></header>
+        <ol class="edu" id="education-list"></ol>
+        <h3 class="sub" data-i18n="certifications">Certifications</h3>
+        <ul class="certs" id="certification-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Contact ============ -->
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <header class="section-head"><span class="num">06</span><h2 data-i18n="nav.contact">Contact</h2></header>
+      <p class="contact-title" data-i18n="contact.title">Let's work together.</p>
+      <p class="contact-lead" data-i18n="contact.lead">Open to AI and data science roles. Write to me, I answer quickly.</p>
+      <ul class="contact-links" id="contact-links"></ul>
+
+      <form id="contact-form" novalidate hidden>
+        <div class="form-row">
+          <label><span data-i18n="form.name">Name</span>
+            <input name="name" type="text" required maxlength="100" autocomplete="name">
+          </label>
+          <label><span data-i18n="form.email">Email</span>
+            <input name="email" type="email" required maxlength="254" autocomplete="email">
+          </label>
+        </div>
+        <label><span data-i18n="form.message">Message</span>
+          <textarea name="message" rows="4" required minlength="10" maxlength="2000"></textarea>
+        </label>
+        <!-- Honeypot: hidden from people, filled in by bots. -->
+        <label class="hp" aria-hidden="true">Website
+          <input name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+        <button class="btn btn-olive" type="submit" data-i18n="form.send">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="copyright">© <span id="year">2026</span> Rim Barnat</p>
+    </div>
+  </footer>
+
+  <!-- Project details, filled in by main.js -->
+  <dialog id="project-dialog" aria-labelledby="dialog-title"></dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

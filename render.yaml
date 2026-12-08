@@ -1,0 +1,29 @@
+# Render "Blueprint": describes the backend service so Render can create it in one click.
+# The website itself is published by GitHub Pages (.github/workflows/deploy.yml).
+services:
+  - type: web
+    name: rim-portfolio-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # --proxy-headers: Render sits in front of the app, so the real visitor address
+    # (used by the contact rate limit) comes from the proxy headers.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: DEBUG
+        value: "false"
+      # "sync: false" = Render asks you for the value; it is never stored in this file.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

@@ -1,0 +1,24 @@
+# The site gets all its content from the backend, and free hosting puts an idle backend
+# to sleep (about a minute to wake up). Calling it every 10 minutes keeps it awake,
+# and also stops the free Supabase project from pausing.
+name: Keep backend and database awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      # Set the repository variable BACKEND_URL (Settings > Secrets and variables > Variables),
+      # e.g. https://my-portfolio-api.onrender.com
+      - env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+        run: |
+          if [ -z "$BACKEND_URL" ]; then echo "BACKEND_URL is not set, nothing to do."; exit 0; fi
+          curl --fail --silent --show-error --max-time 90 --output /dev/null "$BACKEND_URL/api/portfolio"
+          echo "Backend and database answered."
