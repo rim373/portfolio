@@ -5,5 +5,5 @@
 // for example 'https://my-portfolio-api.onrender.com', and add that same address to
 // connect-src, img-src and media-src in the Content-Security-Policy tag of index.html.
 window.PORTFOLIO_CONFIG = {
-  apiBase: '',
+  apiBase: 'https://rim-portfolio-api.onrender.com',
 };
