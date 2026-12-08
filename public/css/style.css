@@ -50,11 +50,7 @@ img, video { display: block; max-width: 100%; }
   border-bottom: 1px solid #2a2c24;
 }
 .nav-inner { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; }
-.brand {
-  flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
-  background: var(--olive); color: var(--ink);
-  font: 700 .85rem var(--mono); letter-spacing: .05em; text-decoration: none;
-}
+
 .nav-links {
   display: flex; gap: .25rem; margin-left: auto;
   overflow-x: auto; scrollbar-width: none;
