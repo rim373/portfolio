@@ -244,25 +244,36 @@ dialog::backdrop { background: rgba(18, 19, 16, .78); backdrop-filter: blur(3px)
 .d-body .bullets { margin-block: 1.25rem 1.5rem; }
 .d-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
-/* ============================================================ skills marquee */
-.marquees { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
-.mrow-title { width: min(100% - 3rem, 72rem); margin: 0 auto .8rem; font: 700 .78rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--green); }
-.marquee {
-  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
-  border-block: 1px solid var(--line); padding-block: .9rem; cursor: grab; user-select: none;
+/* ============================================================ skills lines
+   One line per category. The category is a label sitting on the line, its skills are points
+   along it, named alternately above and below. A line moves only on swipe or drag. */
+.skill-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.sgroup { display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; user-select: none; }
+.sgroup::-webkit-scrollbar { display: none; }
+.sgroup:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.sgroup.more { cursor: grab; -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
+.sgroup.more.dragging { cursor: grabbing; }
+.sgroup.more.at-end { -webkit-mask-image: none; mask-image: none; }
+.sgroup::after { content: ""; flex: 1; min-width: 1.5rem; align-self: center; border-top: 1px solid var(--ink); }
+/* Short lines are spread wider than the screen, so every line can be slid. */
+.sgroup ul { display: flex; flex: none; min-width: 125%; }
+.sgroup h3, .sgroup li { position: relative; flex: none; height: 6.75rem; display: grid; }
+.sgroup li { flex: 1 0 auto; }
+.sgroup h3::before, .sgroup li::before { content: ""; position: absolute; inset: 50% 0 auto 0; border-top: 1px solid var(--ink); }
+.sgroup h3 { place-items: center start; padding-right: 1.25rem; }
+.sgroup h3 span {
+  position: relative; font: 700 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap;
+  background: var(--green); color: var(--bg); padding: .4rem .8rem;
 }
-.marquee::-webkit-scrollbar { display: none; }
-.marquee.dragging { cursor: grabbing; }
-.marquee:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.marquee ul { display: flex; gap: .75rem; width: max-content; padding-inline: max(1.5rem, calc((100vw - 72rem) / 2)); }
-.marquee li {
-  flex: none; font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; padding: .5rem 1.2rem;
-  border: 1.5px solid var(--ink); background: var(--bg);
-  transition: background .15s, color .15s;
+.sgroup li { grid-template-rows: 1fr 1fr; justify-items: center; padding-inline: 1.15rem; white-space: nowrap; font-size: 1rem; font-weight: 600; transition: color .15s; }
+.sgroup li span { grid-row: 1; align-self: end; padding-bottom: .95rem; }
+.sgroup li:nth-child(even) span { grid-row: 2; align-self: start; padding: .95rem 0 0; }
+.sgroup li::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: var(--bg); border: 1.5px solid var(--ink); transition: background .15s, border-color .15s, transform .15s;
 }
-.marquee li:hover { background: var(--green); border-color: var(--green); color: var(--bg); }
-.mrow:nth-child(even) .marquee li { background: var(--ink); color: var(--bg); }
-.mrow:nth-child(even) .marquee li:hover { background: var(--olive); border-color: var(--olive); color: var(--ink); }
+.sgroup li:hover { color: var(--green); }
+.sgroup li:hover::after { background: var(--green); border-color: var(--green); transform: scale(1.5); }
 
 /* ============================================================ education timeline */
 .edu { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
@@ -357,7 +368,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--olive); }
   .lang-band ul { gap: .5rem 1.4rem; }
   .lang-band li + li::before { display: none; }
   .d-body { padding: 1.5rem 1.25rem 2rem; }
-  .marquee li { font-size: 1rem; }
   .contact { padding-top: 4rem; }
 }
 

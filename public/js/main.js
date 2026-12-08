@@ -253,15 +253,27 @@
     dialog.scrollTop = 0;
   }
 
-  // Each skill category is a still band that moves only when swiped (touch) or dragged (mouse).
+  // One line per category: the category is a label on the line, each skill a point along it.
   function renderSkills() {
     $('skill-list').replaceChildren(...(data.skills || []).map((s) => {
-      const band = el('div', { class: 'marquee', tabindex: '0' }, [
-        el('ul', {}, (s.items || []).map((item) => el('li', { text: item }))),
+      const line = el('div', { class: 'sgroup', tabindex: '0' }, [
+        el('h3', {}, [el('span', { text: tr(s.category) })]),
+        el('ul', {}, (s.items || []).map((item) => el('li', {}, [el('span', { text: item })]))),
       ]);
-      dragToScroll(band);
-      return el('div', { class: 'mrow' }, [el('h3', { class: 'mrow-title', text: tr(s.category) }), band]);
+      dragToScroll(line);
+      line.addEventListener('scroll', () => markSkillLine(line), { passive: true });
+      return line;
     }));
+    markSkillLines();
+  }
+
+  // A line that is wider than the screen fades out on the right until its end is reached.
+  function markSkillLine(line) {
+    line.classList.toggle('more', line.scrollWidth > line.clientWidth + 1);
+    line.classList.toggle('at-end', line.scrollLeft + line.clientWidth >= line.scrollWidth - 2);
+  }
+  function markSkillLines() {
+    document.querySelectorAll('.sgroup').forEach(markSkillLine);
   }
 
   // Touch screens scroll the band natively; this adds the same gesture for a mouse.
@@ -578,6 +590,7 @@
   setupNav();
   setupReveal();
   setupCarousel();
+  window.addEventListener('resize', markSkillLines);
   setupHeroCanvas();
   setupForm();
   load();
