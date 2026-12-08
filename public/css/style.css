@@ -247,10 +247,14 @@ dialog::backdrop { background: rgba(18, 19, 16, .78); backdrop-filter: blur(3px)
 /* ============================================================ skills marquee */
 .marquees { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
 .mrow-title { width: min(100% - 3rem, 72rem); margin: 0 auto .8rem; font: 700 .78rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--green); }
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: .9rem; }
-.marquee ul { display: flex; gap: .75rem; width: max-content; animation: slide 45s linear infinite; }
-.mrow:nth-child(even) .marquee ul { animation-direction: reverse; }
-.marquee:hover ul { animation-play-state: paused; }
+.marquee {
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+  border-block: 1px solid var(--line); padding-block: .9rem; cursor: grab; user-select: none;
+}
+.marquee::-webkit-scrollbar { display: none; }
+.marquee.dragging { cursor: grabbing; }
+.marquee:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.marquee ul { display: flex; gap: .75rem; width: max-content; padding-inline: max(1.5rem, calc((100vw - 72rem) / 2)); }
 .marquee li {
   flex: none; font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; padding: .5rem 1.2rem;
   border: 1.5px solid var(--ink); background: var(--bg);
@@ -259,7 +263,6 @@ dialog::backdrop { background: rgba(18, 19, 16, .78); backdrop-filter: blur(3px)
 .marquee li:hover { background: var(--green); border-color: var(--green); color: var(--bg); }
 .mrow:nth-child(even) .marquee li { background: var(--ink); color: var(--bg); }
 .mrow:nth-child(even) .marquee li:hover { background: var(--olive); border-color: var(--olive); color: var(--ink); }
-@keyframes slide { to { transform: translateX(-50%); } }
 
 /* ============================================================ education timeline */
 .edu { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
@@ -362,5 +365,4 @@ input:focus, textarea:focus { outline: none; border-color: var(--olive); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .marquee { overflow-x: auto; }
 }

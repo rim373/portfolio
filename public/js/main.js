@@ -253,19 +253,34 @@
     dialog.scrollTop = 0;
   }
 
-  // Each skill category is an endless moving band; the list is doubled so the loop is seamless.
+  // Each skill category is a still band that moves only when swiped (touch) or dragged (mouse).
   function renderSkills() {
     $('skill-list').replaceChildren(...(data.skills || []).map((s) => {
-      const items = s.items || [];
-      const half = Array.from({ length: Math.max(2, Math.ceil(14 / Math.max(items.length, 1))) }, () => items).flat();
-      return el('div', { class: 'mrow' }, [
-        el('h3', { class: 'mrow-title', text: tr(s.category) }),
-        el('div', { class: 'marquee' }, [
-          el('ul', {}, [...half, ...half].map((item, i) =>
-            el('li', { text: item, 'aria-hidden': i >= items.length ? 'true' : null }))),
-        ]),
+      const band = el('div', { class: 'marquee', tabindex: '0' }, [
+        el('ul', {}, (s.items || []).map((item) => el('li', { text: item }))),
       ]);
+      dragToScroll(band);
+      return el('div', { class: 'mrow' }, [el('h3', { class: 'mrow-title', text: tr(s.category) }), band]);
     }));
+  }
+
+  // Touch screens scroll the band natively; this adds the same gesture for a mouse.
+  function dragToScroll(band) {
+    let startX = null;
+    let startLeft = 0;
+    band.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      startX = event.clientX;
+      startLeft = band.scrollLeft;
+      band.setPointerCapture(event.pointerId);
+      band.classList.add('dragging');
+    });
+    band.addEventListener('pointermove', (event) => {
+      if (startX !== null) band.scrollLeft = startLeft - (event.clientX - startX);
+    });
+    const stop = () => { startX = null; band.classList.remove('dragging'); };
+    band.addEventListener('pointerup', stop);
+    band.addEventListener('pointercancel', stop);
   }
 
   function renderEducation() {
