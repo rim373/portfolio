@@ -50,7 +50,6 @@ img, video { display: block; max-width: 100%; }
   border-bottom: 1px solid #2a2c24;
 }
 .nav-inner { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; }
-
 .nav-links {
   display: flex; gap: .25rem; margin-left: auto;
   overflow-x: auto; scrollbar-width: none;
